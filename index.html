@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Mercadinho Prime</title>
+</head>
+<body>
+  <p>Redirecionando para o Mercadinho Prime...</p>
+  <script>
+    (function () {
+      var site = "https://www.mercadinhoprime.com.br/";
+      var isAndroid = /Android/i.test(navigator.userAgent || "");
+      if (!isAndroid) {
+        window.location.replace(site);
+        return;
+      }
+      var appOpened = false;
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) appOpened = true;
+      });
+      window.location.href = "mercadinhoprime://open";
+      window.setTimeout(function () {
+        if (!appOpened) window.location.replace(site);
+      }, 1800);
+    })();
+  </script>
+</body>
+</html>
